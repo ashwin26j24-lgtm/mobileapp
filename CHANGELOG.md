@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [40a786b] - 2026-12-31 11:58:02 IST
+
+- **Progression**: `71854ce` --> `155ea77` --> `40a786b`
+- **Old Commit Hash**: `71854ce` (changelog commit: `155ea77`)
+- **New Commit Hash**: `40a786b`
+- **Timestamp (IST)**: `2026-12-31 11:58:02 IST`
+- **Commit Message**: `feat(auth): add offline local accounts, salted hashing, and guest login`
+
+### Progression Summary
+Step 6 prompt: phase 6 - login and registration: add local accounts and a guest login option.
+Added UserAccount model, pure-Dart salted SHA-256 helper, and SharedPreferences-backed AuthService.
+Built AuthScreen with Login/Register switch, validation, inline errors, and Continue as Guest button.
+Wired session state into app.dart, HomeScreen, and AboutScreen (with Sign Out), updated tests and docs.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [71854ce] - 2026-12-31 11:54:38 IST
 
 - **Progression**: `897dad3` --> `5e67954` --> `71854ce`
