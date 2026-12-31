@@ -6,7 +6,7 @@ class QuizzesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Quizzes')),
+      appBar: AppBar(title: const Text('Quiz')),
       body: const Center(
         child: Text('Offline quiz modules will appear here.'),
       ),

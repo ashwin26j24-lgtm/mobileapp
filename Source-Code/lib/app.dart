@@ -91,12 +91,14 @@ class _CivQuizAppState extends State<CivQuizApp> {
   Widget _buildMainShell() {
     final destinations = <Widget>[
       HomeScreen(
-        onExploreQuizzes: () => setState(() => _selectedIndex = 1),
+        onExploreQuizzes: () => setState(() => _selectedIndex = 2),
+        onOpenGuide: () => setState(() => _selectedIndex = 1),
         currentUser: _currentUser,
       ),
+      const CivicGuideScreen(),
       const QuizzesScreen(),
       const ProgressScreen(),
-      AboutScreen(
+      ProfileScreen(
         currentUser: _currentUser,
         onSignOut: _handleSignOut,
       ),
@@ -111,6 +113,7 @@ class _CivQuizAppState extends State<CivQuizApp> {
           const TricolorAccentBar(height: 3),
           NavigationBar(
             selectedIndex: _selectedIndex,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             onDestinationSelected: (index) => setState(() => _selectedIndex = index),
             destinations: const [
               NavigationDestination(
@@ -119,9 +122,14 @@ class _CivQuizAppState extends State<CivQuizApp> {
                 label: 'Home',
               ),
               NavigationDestination(
+                icon: Icon(Icons.menu_book_outlined),
+                selectedIcon: Icon(Icons.menu_book),
+                label: 'Civic Guide',
+              ),
+              NavigationDestination(
                 icon: Icon(Icons.quiz_outlined),
                 selectedIcon: Icon(Icons.quiz),
-                label: 'Quizzes',
+                label: 'Quiz',
               ),
               NavigationDestination(
                 icon: Icon(Icons.insights_outlined),
@@ -129,9 +137,9 @@ class _CivQuizAppState extends State<CivQuizApp> {
                 label: 'Progress',
               ),
               NavigationDestination(
-                icon: Icon(Icons.info_outline),
-                selectedIcon: Icon(Icons.info),
-                label: 'About',
+                icon: Icon(Icons.person_outline),
+                selectedIcon: Icon(Icons.person),
+                label: 'Profile',
               ),
             ],
           ),

@@ -9,10 +9,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.onExploreQuizzes,
+    this.onOpenGuide,
     this.currentUser,
   });
 
   final VoidCallback onExploreQuizzes;
+  final VoidCallback? onOpenGuide;
   final UserAccount? currentUser;
 
   @override
@@ -90,17 +92,33 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: onExploreQuizzes,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.saffron,
-                    foregroundColor: AppColors.navyDark,
-                  ),
-                  icon: const Icon(Icons.quiz),
-                  label: const Text(
-                    'Browse quizzes',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: onExploreQuizzes,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.saffron,
+                        foregroundColor: AppColors.navyDark,
+                      ),
+                      icon: const Icon(Icons.quiz),
+                      label: const Text(
+                        'Start quiz',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    if (onOpenGuide != null)
+                      OutlinedButton.icon(
+                        onPressed: onOpenGuide,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.white,
+                          side: const BorderSide(color: AppColors.white),
+                        ),
+                        icon: const Icon(Icons.menu_book_outlined),
+                        label: const Text('Civic guide'),
+                      ),
+                  ],
                 ),
               ],
             ),

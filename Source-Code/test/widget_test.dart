@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Continue as Guest'), findsOneWidget);
   });
 
-  testWidgets('Guest login enters app shell', (tester) async {
+  testWidgets('Guest login enters five-tab app shell', (tester) async {
     await tester.pumpWidget(
       const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: true),
     );
@@ -46,19 +46,33 @@ void main() {
 
     expect(find.text('Welcome, Guest Learner'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Quizzes'), findsOneWidget);
+    expect(find.text('Civic Guide'), findsOneWidget);
+    expect(find.text('Quiz'), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);
-    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
   });
 
-  testWidgets('CivQuiz app shell renders navigation directly', (tester) async {
+  testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
+
     expect(find.text('CivQuiz'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Quizzes'), findsOneWidget);
-    expect(find.text('Progress'), findsOneWidget);
-    expect(find.text('About'), findsOneWidget);
+
+    await tester.tap(find.text('Civic Guide'));
+    await tester.pumpAndSettle();
+    expect(find.text('Indian Constitution Basics'), findsOneWidget);
+
+    await tester.tap(find.text('Quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Offline quiz modules will appear here.'), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved quiz attempts yet.'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Theme Palette'), findsOneWidget);
   });
 }
