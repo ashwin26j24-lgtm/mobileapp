@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [71854ce] - 2026-12-31 11:54:38 IST
+
+- **Progression**: `897dad3` --> `5e67954` --> `71854ce`
+- **Old Commit Hash**: `897dad3` (changelog commit: `5e67954`)
+- **New Commit Hash**: `71854ce`
+- **Timestamp (IST)**: `2026-12-31 11:54:38 IST`
+- **Commit Message**: `feat(onboarding): add 3-page swipeable onboarding with offline persistence`
+
+### Progression Summary
+Step 5 prompt: phase 5 - onboarding: introduce civic guides, quizzes and progress tracking through three swipeable screens.
+Added OnboardingItem model and PreferencesService using SharedPreferences to persist completion offline.
+Created 3-page swipeable OnboardingScreen with animated indicators, Skip, Next, and Get Started actions.
+Wired splash-to-onboarding-to-shell flow in app.dart, added widget tests, and updated README.md and PROMPTS.md.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [897dad3] - 2026-12-31 11:50:01 IST
 
 - **Progression**: `1383243` --> `323719f` --> `897dad3`
