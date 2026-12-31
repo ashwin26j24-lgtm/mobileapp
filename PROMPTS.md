@@ -8,3 +8,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 1 | Project setup: create CivQuiz as an offline Android app using Flutter and Dart | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 2 | Phase 2 - folder structure: organize the project into `screens`, `models`, `widgets`, `services`, and `database` folders | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 3 | Phase 3 - app design: use a consistent navy blue, white, saffron and green theme | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 4 | Phase 4 - splash screen: display the civiquiz logo with a short animation | Completed | See `CHANGELOG.md` for commit progression hashes |

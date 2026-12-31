@@ -3,7 +3,7 @@
 > **Platform:** Android (Flutter & Dart, Offline-First)  
 > **Package ID:** `com.example.civquiz`  
 > **Version:** `1.0.0`  
-> **Status:** In Progress (Step 3 of 25)
+> **Status:** In Progress (Step 4 of 25)
 
 ---
 
