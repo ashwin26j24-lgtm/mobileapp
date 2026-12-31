@@ -5,22 +5,34 @@ import '../models/models.dart';
 import '../theme/app_colors.dart';
 import '../widgets/widgets.dart';
 
+/// Home dashboard displaying a welcome banner, daily challenge, and recent scores.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.onExploreQuizzes,
     this.onOpenGuide,
+    this.onStartDailyChallenge,
+    this.onViewProgress,
     this.currentUser,
+    this.dailyChallenge = DailyChallenge.today,
+    this.recentAttempts = const [],
   });
 
   final VoidCallback onExploreQuizzes;
   final VoidCallback? onOpenGuide;
+  final VoidCallback? onStartDailyChallenge;
+  final VoidCallback? onViewProgress;
   final UserAccount? currentUser;
+  final DailyChallenge dailyChallenge;
+  final List<QuizAttempt> recentAttempts;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final greeting = currentUser != null
+        ? 'Welcome, ${currentUser!.fullName}'
+        : AppConstants.tagline;
 
     return SafeArea(
       child: ListView(
@@ -41,9 +53,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      currentUser != null
-                          ? 'Welcome, ${currentUser!.fullName}'
-                          : AppConstants.tagline,
+                      greeting,
                       style: textTheme.titleSmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -60,6 +70,7 @@ class HomeScreen extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(999)),
           ),
           const SizedBox(height: 20),
+          // Welcome Banner
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
@@ -84,11 +95,20 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Ready to learn anytime without internet',
+                  'Build your civic knowledge every day',
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Learn constitutional guides and practice quizzes anytime without internet.',
+                  style: TextStyle(
+                    color: AppColors.white.withValues(alpha: 0.85),
+                    fontSize: 14,
+                    height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -123,6 +143,77 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 24),
+          // Daily Challenge
+          Text(
+            'Daily Challenge',
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          DailyChallengeCard(
+            challenge: dailyChallenge,
+            onStart: onStartDailyChallenge ?? onExploreQuizzes,
+          ),
+          const SizedBox(height: 24),
+          // Recent Quiz Scores
+          Row(
+            children: [
+              Text(
+                'Recent Quiz Scores',
+                style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const Spacer(),
+              if (onViewProgress != null && recentAttempts.isNotEmpty)
+                TextButton(
+                  onPressed: onViewProgress,
+                  child: const Text('View all'),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (recentAttempts.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.insights_outlined,
+                      size: 36,
+                      color: colors.onSurfaceVariant,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      'No quiz scores yet',
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Complete your first quiz or daily challenge to see scores here.',
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    OutlinedButton.icon(
+                      onPressed: onExploreQuizzes,
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: const Text('Take first quiz'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            ...recentAttempts.take(3).map(
+                  (attempt) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: RecentScoreTile(attempt: attempt),
+                  ),
+                ),
         ],
       ),
     );

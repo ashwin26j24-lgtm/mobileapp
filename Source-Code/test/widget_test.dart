@@ -52,6 +52,19 @@ void main() {
     expect(find.text('Profile'), findsOneWidget);
   });
 
+  testWidgets('Home dashboard displays welcome banner, daily challenge, and scores',
+      (tester) async {
+    await tester.pumpWidget(
+      const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: false),
+    );
+
+    expect(find.text('Build your civic knowledge every day'), findsOneWidget);
+    expect(find.text('Daily Challenge'), findsOneWidget);
+    expect(find.text('Constitution Quick Check'), findsOneWidget);
+    expect(find.text('Recent Quiz Scores'), findsOneWidget);
+    expect(find.text('No quiz scores yet'), findsOneWidget);
+  });
+
   testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: false),

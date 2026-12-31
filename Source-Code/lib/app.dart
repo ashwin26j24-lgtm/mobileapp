@@ -93,6 +93,8 @@ class _CivQuizAppState extends State<CivQuizApp> {
       HomeScreen(
         onExploreQuizzes: () => setState(() => _selectedIndex = 2),
         onOpenGuide: () => setState(() => _selectedIndex = 1),
+        onStartDailyChallenge: () => setState(() => _selectedIndex = 2),
+        onViewProgress: () => setState(() => _selectedIndex = 3),
         currentUser: _currentUser,
       ),
       const CivicGuideScreen(),
