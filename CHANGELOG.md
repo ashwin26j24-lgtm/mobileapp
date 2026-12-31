@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [89599c2] - 2026-12-31 12:07:02 IST
+
+- **Progression**: `41a5b13` --> `6b71bd3` --> `89599c2`
+- **Old Commit Hash**: `41a5b13` (changelog commit: `6b71bd3`)
+- **New Commit Hash**: `89599c2`
+- **Timestamp (IST)**: `2026-12-31 12:07:02 IST`
+- **Commit Message**: `feat(categories): organize Indian civic topics into ten offline categories`
+
+### Progression Summary
+Step 9 prompt: phase 9 - civic categories: organize indian civic topics into ten categories.
+Added CivicCategory model and CivicCategoryService containing 10 Indian civic categories with offline search.
+Added CivicCategoryCard and updated CivicGuideScreen with search filtering and key-topic preview sheets.
+Updated widget_test.dart, README.md, and PROMPTS.md.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [41a5b13] - 2026-12-31 12:04:25 IST
 
 - **Progression**: `9fe270b` --> `8d94a6e` --> `41a5b13`
