@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [41a5b13] - 2026-12-31 12:04:25 IST
+
+- **Progression**: `9fe270b` --> `8d94a6e` --> `41a5b13`
+- **Old Commit Hash**: `9fe270b` (changelog commit: `8d94a6e`)
+- **New Commit Hash**: `41a5b13`
+- **Timestamp (IST)**: `2026-12-31 12:04:25 IST`
+- **Commit Message**: `feat(home): add welcome banner, daily challenge, and recent quiz scores`
+
+### Progression Summary
+Step 8 prompt: phase 8 - home dashboard: display a welcome banner, daily challenge and recent quiz scores.
+Added QuizAttempt and DailyChallenge models exported from lib/models/.
+Created DailyChallengeCard and dark-mode-aware RecentScoreTile widgets in lib/widgets/.
+Updated HomeScreen, app.dart callbacks, widget_test.dart, README.md, and PROMPTS.md.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [9fe270b] - 2026-12-31 12:00:31 IST
 
 - **Progression**: `40a786b` --> `68c9c12` --> `9fe270b`
