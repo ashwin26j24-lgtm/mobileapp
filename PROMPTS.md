@@ -10,3 +10,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 3 | Phase 3 - app design: use a consistent navy blue, white, saffron and green theme | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 4 | Phase 4 - splash screen: display the civiquiz logo with a short animation | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 5 | Phase 5 - onboarding: introduce civic guides, quizzes, and progress tracking through three swipeable screens | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 6 | Phase 6 - login and registration: add local accounts and a guest login option | Completed | See `CHANGELOG.md` for commit progression hashes |

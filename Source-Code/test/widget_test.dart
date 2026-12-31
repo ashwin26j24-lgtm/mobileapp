@@ -5,7 +5,7 @@ import 'package:civquiz/widgets/civquiz_logo.dart';
 
 void main() {
   testWidgets('CivQuiz splash screen transitions to onboarding', (tester) async {
-    await tester.pumpWidget(const CivQuizApp(showOnboarding: true));
+    await tester.pumpWidget(const CivQuizApp(showOnboarding: true, showAuth: true));
 
     expect(find.byType(CivQuizLogo), findsOneWidget);
     expect(find.text('CivQuiz'), findsOneWidget);
@@ -16,9 +16,9 @@ void main() {
     expect(find.text('Learn Civic Guides Offline'), findsOneWidget);
   });
 
-  testWidgets('Onboarding walks through three pages and enters app shell', (tester) async {
+  testWidgets('Onboarding walks through three pages to auth screen', (tester) async {
     await tester.pumpWidget(
-      const CivQuizApp(showSplash: false, showOnboarding: true),
+      const CivQuizApp(showSplash: false, showOnboarding: true, showAuth: true),
     );
 
     expect(find.text('Learn Civic Guides Offline'), findsOneWidget);
@@ -33,6 +33,18 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Continue as Guest'), findsOneWidget);
+  });
+
+  testWidgets('Guest login enters app shell', (tester) async {
+    await tester.pumpWidget(
+      const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: true),
+    );
+
+    await tester.tap(find.text('Continue as Guest'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome, Guest Learner'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Quizzes'), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);
@@ -41,7 +53,7 @@ void main() {
 
   testWidgets('CivQuiz app shell renders navigation directly', (tester) async {
     await tester.pumpWidget(
-      const CivQuizApp(showSplash: false, showOnboarding: false),
+      const CivQuizApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
     expect(find.text('CivQuiz'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);

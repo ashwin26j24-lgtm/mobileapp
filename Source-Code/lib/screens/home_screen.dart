@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../models/models.dart';
 import '../theme/app_colors.dart';
 import '../widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onExploreQuizzes});
+  const HomeScreen({
+    super.key,
+    required this.onExploreQuizzes,
+    this.currentUser,
+  });
 
   final VoidCallback onExploreQuizzes;
+  final UserAccount? currentUser;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +39,9 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      AppConstants.tagline,
+                      currentUser != null
+                          ? 'Welcome, ${currentUser!.fullName}'
+                          : AppConstants.tagline,
                       style: textTheme.titleSmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
