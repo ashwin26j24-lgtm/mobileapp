@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [897dad3] - 2026-12-31 11:50:01 IST
+
+- **Progression**: `1383243` --> `323719f` --> `897dad3`
+- **Old Commit Hash**: `1383243` (changelog commit: `323719f`)
+- **New Commit Hash**: `897dad3`
+- **Timestamp (IST)**: `2026-12-31 11:50:01 IST`
+- **Commit Message**: `feat(splash): add animated CivQuiz logo splash screen`
+
+### Progression Summary
+Step 4 prompt: phase 4 - splash screen: display the civiquiz logo with a short animation.
+Added custom-painted CivQuizLogo widget using the navy blue, white, saffron, and green palette.
+Created animated SplashScreen with fade/scale transitions, tap-to-skip, and automatic transition into the main shell.
+Wired SplashScreen into app.dart, added widget tests, and updated README.md and PROMPTS.md.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [1383243] - 2026-12-31 11:44:50 IST
 
 - **Progression**: `20a6994` --> `a6cacd6` --> `1383243`
