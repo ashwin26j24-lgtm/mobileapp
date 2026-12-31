@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [20a6994] - 2026-12-31 11:42:00 IST
+
+- **Progression**: `c192f65` --> `20a6994`
+- **Old Commit Hash**: `c192f65`
+- **New Commit Hash**: `20a6994`
+- **Timestamp (IST)**: `2026-12-31 11:42:00 IST`
+- **Commit Message**: `chore(structure): organize lib into screens, models, widgets, services, and database`
+
+### Progression Summary
+Step 2 prompt: phase 2 - folder structure: organize the project into screens, models, widgets, services and database folders.
+Added lib/database/ with local_database.dart and barrel exports across screens/, models/, widgets/, services/, and database/.
+Added reusable OfflineBadge widget and QuizService stub, and updated app.dart and home_screen.dart to use barrel imports.
+Updated Source-Code/README.md, README.md, and PROMPTS.md.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [af8884e] - 2026-12-31 11:36:59 IST
 
 - **Progression**: `9942621` --> `af8884e`
