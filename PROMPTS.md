@@ -1,0 +1,8 @@
+# CivQuiz — 25-Step Prompt Progression
+
+Repository: `https://github.com/ashwin26j24-lgtm/mobileapp.git`  
+Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog): record progression for <hash>`) → **50+ total commits** across 25 steps.
+
+| Step | Prompt | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Project setup: create CivQuiz as an offline Android app using Flutter and Dart | Completed | See `CHANGELOG.md` for commit progression hashes |

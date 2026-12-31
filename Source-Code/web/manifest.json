@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "CivQuiz",
+    "short_name": "CivQuiz",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "CivQuiz - offline-first Android quiz app built with Flutter and Dart.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

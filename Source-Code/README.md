@@ -1,20 +1,20 @@
 # Source-Code/
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+The **CivQuiz** Flutter application lives here (`com.example.civquiz`). All `flutter` commands run from this folder.
 
 ```powershell
 cd Source-Code
 flutter pub get
+flutter analyze
+flutter test
 flutter run -d chrome --web-port=8080
 flutter run            # Android device / emulator
 flutter build apk --release
 ```
 
-## Starting a new project here
+## Offline-First Setup
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+- App name: `CivQuiz`
+- Package ID: `com.example.civquiz`
+- Local storage dependency: `shared_preferences`
+- Main Android manifest requests no `INTERNET` permission.
