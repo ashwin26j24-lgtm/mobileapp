@@ -3,7 +3,7 @@
 > **Platform:** Android (Flutter & Dart, Offline-First)  
 > **Package ID:** `com.example.civquiz`  
 > **Version:** `1.0.0`  
-> **Status:** In Progress (Step 2 of 25)
+> **Status:** In Progress (Step 3 of 25)
 
 ---
 
@@ -20,7 +20,7 @@ This repository follows a 25-step incremental build plan tracked in [PROMPTS.md]
 | Category | Technology / Tool |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`material_ui`, light/dark themes) |
+| **UI & Design** | Material 3 (`material_ui`, navy blue, white, saffron & green light/dark themes) |
 | **Local Persistence** | `shared_preferences` |
 | **Testing & Quality** | `flutter_test`, `flutter analyze` |
 | **Version Control** | Git, GitHub (2 commits per step: change + changelog) |
