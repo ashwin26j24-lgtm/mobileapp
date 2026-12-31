@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [af8884e] - 2026-12-31 11:36:59 IST
+
+- **Progression**: `9942621` --> `af8884e`
+- **Old Commit Hash**: `9942621`
+- **New Commit Hash**: `af8884e`
+- **Timestamp (IST)**: `2026-12-31 11:36:59 IST`
+- **Commit Message**: `feat(setup): initialize CivQuiz offline Flutter Android project`
+
+### Progression Summary
+Step 1 prompt: project setup - create CivQuiz as an offline Android app using Flutter and Dart.
+Configured pubspec.yaml, Android Gradle/Manifest, MainActivity, and web metadata for CivQuiz (com.example.civquiz).
+Replaced the rainwater template screens with the CivQuiz Material 3 shell (Home, Quizzes, Progress, About) and widget test.
+Added PROMPTS.md and updated README files to track the 25-step offline app progression.
+
+### Keylogger Report
+A log file exists in setup/keylogger/Windows/logs/ (2026-12-31__11-29-00.log).
+Its contents were not read and it was intentionally left untracked and excluded from commits.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
