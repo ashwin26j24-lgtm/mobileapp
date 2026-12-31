@@ -13,3 +13,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 6 | Phase 6 - login and registration: add local accounts and a guest login option | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 7 | Phase 7 - navigation: add five tabs for Home, Civic Guide, Quiz, Progress, and Profile | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 8 | Phase 8 - home dashboard: display a welcome banner, daily challenge, and recent quiz scores | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 9 | Phase 9 - civic categories: organize Indian civic topics into ten categories | Completed | See `CHANGELOG.md` for commit progression hashes |

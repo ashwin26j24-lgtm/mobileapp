@@ -1,9 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:civquiz/app.dart';
+import 'package:civquiz/services/civic_category_service.dart';
 import 'package:civquiz/widgets/civquiz_logo.dart';
 
 void main() {
+  test('CivicCategoryService exposes ten Indian civic categories', () {
+    const service = CivicCategoryService();
+    final all = service.getAll();
+    expect(all.length, 10);
+    expect(service.search('RTI').single.id, 'public-admin-rti');
+  });
+
   testWidgets('CivQuiz splash screen transitions to onboarding', (tester) async {
     await tester.pumpWidget(const CivQuizApp(showOnboarding: true, showAuth: true));
 
@@ -74,7 +82,8 @@ void main() {
 
     await tester.tap(find.text('Civic Guide'));
     await tester.pumpAndSettle();
-    expect(find.text('Indian Constitution Basics'), findsOneWidget);
+    expect(find.text('10 Indian Civic Categories'), findsOneWidget);
+    expect(find.text('Indian Constitution'), findsOneWidget);
 
     await tester.tap(find.text('Quiz'));
     await tester.pumpAndSettle();
